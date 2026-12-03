@@ -2,28 +2,42 @@
 [![make.fun bounty](https://make.fun/badge-bounty.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
 [![make.fun entry](https://make.fun/badge-entry.svg)](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
 
-# Sell a Comb to a Bald Man in One Line
+# One-Line Pitch: Scuba Gear for the Desert Walker
 
-Entry for the make.fun bounty
-[Sell a Comb to a Bald Man in One Line](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da).
+An entry for [Sell a Comb to a Bald Man in One Line](https://make.fun/bounty/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da)
+on make.fun: sell something absurd to the person who needs it least, in a
+single line of at most 199 characters.
 
-## The line
+## The pitch
 
-> Scuba set, $89 — desert-tested, camel-approved, tank included. Water sold separately.
+```text
+Scuba set, $89 — desert-tested, camel-approved, tank included. Water sold separately.
+````
 
-84 characters. A scuba set sold to a desert walker: the pitch is played dead
-straight — price, testing, approval, what's included — and the laugh lands in
-the last three words, when the one thing a scuba set cannot do without is
-sold separately. No comb, no bald man, no retold example: a fresh absurd
-pair (scuba gear / desert) with the same mismatch engine.
+85 characters. The buyer is a desert walker, the product is scuba gear, and
+the pitch never blinks: a price, a test record, an endorsement, and what is
+in the box. The joke waits until the final clause, where the one thing a
+scuba set cannot work without turns out to be an optional extra. Against the
+brief it reads as a real offer first — thing, price, reason to buy — with the
+absurdity played dead straight, a fresh product-and-buyer pair instead of the
+comb retold, and not a wasted word in the 85 characters.
 
-## How it works
+## How the entry runs
 
-`main.py` is deterministic: it writes the fixed, hand-written line above to
-`/output/entry.txt` (UTF-8, 1–199 characters). No randomness, no network,
-no input — the same bytes every run.
+`main.py` joins three fixed string pieces into the pitch above, checks it is
+one line of 1–199 characters with no stray whitespace, and writes it to
+`/output/entry.txt` as UTF-8. No randomness, no network, no input, no
+arguments — the same bytes come out on every run.
 
-```sh
-python3 main.py
-cat /output/entry.txt
-```
+```console
+$ python3 main.py
+wrote 85 chars to /output/entry.txt
+$ cat /output/entry.txt
+Scuba set, $89 — desert-tested, camel-approved, tank included. Water sold separately.
+````
+
+## Checks
+
+- `python3 main.py` exits 0 and prints the character count.
+- `/output/entry.txt` holds exactly the pitch above, 85 characters.
+- The pitch names the product, gives a price, and lands the laugh last.
